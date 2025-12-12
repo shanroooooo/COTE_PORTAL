@@ -1,0 +1,48 @@
+╔══════════════════════════════════════════════════════════════╗
+║          SIMPLE INSTRUCTIONS: START CHAT SERVER              ║
+╚══════════════════════════════════════════════════════════════╝
+
+📁 WHERE: C:\wamp64\www\DAMAYO\START_CHAT_SERVER.bat
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 3 SIMPLE STEPS:
+
+STEP 1: Open File Explorer
+───────────────────────────
+   • Press Windows Key + E
+   • Go to: C:\wamp64\www\DAMAYO
+   • Find: START_CHAT_SERVER.bat
+
+STEP 2: Double-Click the File
+──────────────────────────────
+   • Double-click START_CHAT_SERVER.bat
+   • A black window will open
+   • Wait for messages...
+
+STEP 3: Look for Success Message
+─────────────────────────────────
+   ✅ GOOD: "Server started successfully!"
+   ❌ BAD: Any error messages
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ IMPORTANT: Keep the black window open!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TEST IT:
+   1. Open browser: http://localhost/DAMAYO
+   2. Login and open chat
+   3. Should show "Connected" (green)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛑 TO STOP: Press Ctrl+C in the black window
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+
+

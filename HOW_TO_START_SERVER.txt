@@ -1,0 +1,144 @@
+╔══════════════════════════════════════════════════════════════╗
+║     STEP-BY-STEP: HOW TO START THE CHAT SERVER              ║
+╚══════════════════════════════════════════════════════════════╝
+
+📍 LOCATION: C:\wamp64\www\DAMAYO\START_CHAT_SERVER.bat
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: OPEN FILE EXPLORER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Press Windows Key + E (or click File Explorer icon)
+  2. Navigate to: C:\wamp64\www\DAMAYO
+  3. Look for file: START_CHAT_SERVER.bat
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2: DOUBLE-CLICK THE FILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Find "START_CHAT_SERVER.bat" in the folder
+  2. DOUBLE-CLICK it
+  3. A BLACK COMMAND WINDOW will open
+  4. Wait for it to process...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3: WHAT YOU SHOULD SEE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✅ GOOD (Server Starting):
+  ──────────────────────────
+  ========================================
+    CTU TUTORING PORTAL - CHAT SERVER
+  ========================================
+  
+  [INFO] Starting WebSocket server on port 8080...
+  
+  ========================================
+  CTU Tutoring Portal - WebSocket Server
+  ========================================
+  Starting server on 0.0.0.0:8080
+  Press Ctrl+C to stop the server
+  ========================================
+  
+  Server started successfully!
+  WebSocket URL: ws://0.0.0.0:8080
+  Waiting for connections...
+
+  ❌ BAD (Error Messages):
+  ────────────────────────
+  [ERROR] PHP is not installed or not in PATH
+  OR
+  [ERROR] Server failed to start!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4: KEEP WINDOW OPEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ⚠️ IMPORTANT: DO NOT CLOSE THE BLACK WINDOW!
+  
+  - You can MINIMIZE it, but keep it running
+  - The server must stay open for chat to work
+  - If you close it, chat will stop working
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 5: TEST IT WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Open your browser
+  2. Go to: http://localhost/DAMAYO
+  3. Login to your account
+  4. Go to a session
+  5. Click "Chat" button
+  6. Look at the top-right corner:
+     ✅ GREEN "Connected" = Server is working!
+     ❌ RED "Disconnected" = Server not running
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMMON ERRORS & FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ERROR 1: "PHP is not installed or not in PATH"
+───────────────────────────────────────────────
+FIX:
+  1. Make sure WAMP is running (green icon in taskbar)
+  2. Right-click WAMP icon → Tools → Add PHP to PATH
+  3. Close and reopen the batch file
+
+ERROR 2: "Port 8080 is already in use"
+──────────────────────────────────────
+FIX:
+  1. The server might already be running
+  2. Check if you have another black window open
+  3. If yes, use that one (don't start another)
+  4. If no, type "y" and press Enter to continue
+
+ERROR 3: "Dependencies missing"
+───────────────────────────────
+FIX:
+  1. The script will try to install automatically
+  2. If it fails, open Command Prompt in the project folder
+  3. Type: composer install
+  4. Press Enter
+  5. Wait for installation
+  6. Try starting server again
+
+ERROR 4: "Ratchet not found"
+─────────────────────────────
+FIX:
+  1. Open Command Prompt in project folder
+  2. Type: composer require cboden/ratchet
+  3. Press Enter
+  4. Wait for installation
+  5. Try starting server again
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TO STOP THE SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Click on the black command window
+  2. Press: Ctrl + C
+  3. Window will close
+  4. Chat will stop working until you start it again
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+QUICK CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ☐ WAMP is running (green icon)
+  ☐ Found START_CHAT_SERVER.bat file
+  ☐ Double-clicked the file
+  ☐ Black window opened
+  ☐ See "Server started successfully!"
+  ☐ Window is still open (not closed)
+  ☐ Chat shows "Connected" (green) in browser
+
+If all checked ✅, your server is running! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+
+

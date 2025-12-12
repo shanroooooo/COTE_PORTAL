@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Credential Test Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .step { background: #f8f9fa; padding: 15px; margin: 10px 0; border-left: 4px solid #007bff; }
+        .step h3 { color: #007bff; margin-top: 0; }
+        .warning { background: #fff3cd; border-left-color: #ffc107; }
+        .success { background: #d4edda; border-left-color: #28a745; }
+        .code { background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 5px 0; }
+        .checklist li:before { content: "☐ "; color: #007bff; font-weight: bold; }
+        .checklist li.checked:before { content: "☑ "; color: #28a745; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Registration & Credential System Test Guide</h1>
+    
+    <div class="step warning">
+        <h3>⚠️ Important: Upload Size Limit</h3>
+        <p>Your current PHP upload limit is <strong>2MB</strong>. For this test, use an image file smaller than 2MB to avoid upload errors.</p>
+        <p><strong>To increase to 5MB:</strong> Edit <code>php.ini</code> and change <code>upload_max_filesize = 5M</code>, then restart WAMP.</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 1: Prepare Test Image</h3>
+        <ul class="checklist">
+            <li>Find a small image file (JPG, PNG, or PDF)</li>
+            <li>Make sure it's under 2MB in size</li>
+            <li>Note: You can use any image - it's just for testing</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>Step 2: Test Registration Process</h3>
+        <ol>
+            <li><strong>Go to registration page:</strong> <a href="register.php" target="_blank">http://localhost/htdocsregister.php</a></li>
+            <li><strong>Fill out the form:</strong>
+                <ul>
+                    <li>Email: <code>test.tutor2@example.com</code></li>
+                    <li>Password: <code>testpassword123</code></li>
+                    <li>First Name: <code>Test</code></li>
+                    <li>Last Name: <code>Tutor2</code></li>
+                    <li>Phone: <code>1234567890</code></li>
+                    <li>Role: <code>Tutor</code></li>
+                </ul>
+            </li>
+            <li><strong>Fill tutor-specific fields:</strong>
+                <ul>
+                    <li>Employee ID: <code>EMP002</code></li>
+                    <li>Hourly Rate: <code>50</code></li>
+                    <li>Bio: <code>Test tutor for credential testing</code></li>
+                    <li>Experience: <code>2</code> years</li>
+                    <li>Select some subjects</li>
+                </ul>
+            </li>
+            <li><strong>Upload credential photo:</strong> Select your test image file</li>
+            <li><strong>Submit the form</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h3>Step 3: Check Registration Success</h3>
+        <ul class="checklist">
+            <li>Registration should complete without errors</li>
+            <li>You should see a success message</li>
+            <li>If there's an error, check the error message and try with a smaller file</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>Step 4: Verify in Admin Panel</h3>
+        <ol>
+            <li><strong>Go to admin panel:</strong> <a href="admin/tutor_verification.php" target="_blank">http://localhost/htdocsadmin/tutor_verification.php</a></li>
+            <li><strong>Look for "Test Tutor2"</strong> in the tutor list</li>
+            <li><strong>Check credential status:</strong>
+                <ul>
+                    <li>Should show "Credential uploaded"</li>
+                    <li>Should have a "View" button</li>
+                    <li>Should show "Pending" status</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h3>Step 5: Test Credential Viewing</h3>
+        <ul class="checklist">
+            <li>Click the "View" button next to Test Tutor2's credential</li>
+            <li>A modal should open showing the uploaded image</li>
+            <li>The image should be clearly visible and properly sized</li>
+            <li>Try the "Open in New Tab" button to test direct access</li>
+        </ul>
+    </div>
+
+    <div class="step success">
+        <h3>✅ Expected Results</h3>
+        <p>If everything works correctly, you should see:</p>
+        <ul>
+            <li>✅ Registration completes successfully</li>
+            <li>✅ Tutor appears in admin panel</li>
+            <li>✅ Credential shows as "uploaded"</li>
+            <li>✅ "View" button works and shows the image</li>
+            <li>✅ Image displays properly in the modal</li>
+        </ul>
+    </div>
+
+    <div class="step warning">
+        <h3>🔧 Troubleshooting</h3>
+        <p><strong>If registration fails:</strong></p>
+        <ul>
+            <li>Check file size (must be under 2MB)</li>
+            <li>Check file format (JPG, PNG, PDF only)</li>
+            <li>Check PHP error logs</li>
+        </ul>
+        
+        <p><strong>If credential doesn't appear in admin panel:</strong></p>
+        <ul>
+            <li>Check if the file was uploaded to <code>uploads/credentials/</code></li>
+            <li>Check database for the credential_file entry</li>
+            <li>Use the admin upload tool: <a href="admin_upload_credential.php">admin_upload_credential.php</a></li>
+        </ul>
+        
+        <p><strong>If "View" button doesn't work:</strong></p>
+        <ul>
+            <li>Check browser console for JavaScript errors</li>
+            <li>Verify the file path is correct</li>
+            <li>Test direct file access via URL</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>📊 Test Results Checklist</h3>
+        <ul class="checklist">
+            <li>Registration form accepts credential upload</li>
+            <li>File is saved to uploads/credentials/ directory</li>
+            <li>Database is updated with credential_file path</li>
+            <li>Tutor appears in admin verification panel</li>
+            <li>Credential shows as "uploaded" status</li>
+            <li>"View" button opens modal successfully</li>
+            <li>Image displays correctly in modal</li>
+            <li>"Open in New Tab" works</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>🎯 Next Steps After Testing</h3>
+        <p>Once you confirm everything works:</p>
+        <ol>
+            <li>Increase PHP upload limits to 5MB for production use</li>
+            <li>Test with larger files (up to 5MB)</li>
+            <li>Test with different file formats (JPG, PNG, PDF)</li>
+            <li>Train users on the registration process</li>
+        </ol>
+    </div>
+
+    <hr>
+    <p><strong>Ready to test?</strong> Start with Step 1 and work through each step. Let me know if you encounter any issues!</p>
+</body>
+</html>

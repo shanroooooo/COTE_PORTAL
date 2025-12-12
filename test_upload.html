@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Test</title>
+    <style>
+        .credential-upload-container {
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .credential-upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .upload-preview {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .upload-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            border-radius: 16px;
+        }
+
+        .upload-preview:hover .preview-overlay {
+            opacity: 1;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn-change, .btn-remove {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-change {
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+
+        .btn-remove {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .upload-notice {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: slideDown 0.3s ease;
+        }
+
+        .notice-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .notice-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .notice-error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body style="background: #1a1a1a; color: white; padding: 2rem;">
+    <h1>Upload Test</h1>
+    
+    <div class="credential-upload-container">
+        <div class="credential-upload-area" id="credentialUploadArea">
+            <div class="upload-content" id="uploadContent">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: rgba(255, 255, 255, 0.6); margin-bottom: 1rem;"></i>
+                </div>
+                <div class="upload-text">
+                    <span class="upload-title" style="font-size: 1.125rem; font-weight: 600; color: rgba(255, 255, 255, 0.9);">Upload your teaching credentials</span>
+                    <span class="upload-subtitle" style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.6);">Click to browse or drag and drop your certificate/diploma</span>
+                </div>
+            </div>
+            <div class="upload-preview" id="uploadPreview" style="display: none;">
+                <img id="previewImage" src="" alt="Credential Preview">
+                <div class="preview-overlay">
+                    <div class="preview-actions">
+                        <button type="button" class="btn-change" onclick="changeCredential()">
+                            <i class="fas fa-edit"></i> Change
+                        </button>
+                        <button type="button" class="btn-remove" onclick="removeCredential()">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <input type="file" id="credential_photo" name="credential_photo" 
+                   accept="image/*" class="credential-file-input" required style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Setting up upload test');
+            setupCredentialUpload();
+        });
+        
+        // Global flag to prevent duplicate setup
+        let uploadSetupComplete = false;
+        
+        function setupCredentialUpload() {
+            if (uploadSetupComplete) {
+                console.log('Upload already setup, skipping...');
+                return;
+            }
+            
+            console.log('Setting up credential upload...');
+            
+            const uploadArea = document.getElementById('credentialUploadArea');
+            const fileInput = document.getElementById('credential_photo');
+            
+            console.log('Upload area found:', !!uploadArea);
+            console.log('File input found:', !!fileInput);
+            
+            if (uploadArea && fileInput) {
+                // Click to upload
+                uploadArea.addEventListener('click', handleUploadClick);
+                
+                // File input change
+                fileInput.addEventListener('change', handleFileChange);
+                
+                uploadSetupComplete = true;
+                console.log('Credential upload setup complete');
+            } else {
+                console.error('Upload area or file input not found!');
+            }
+        }
+        
+        function handleUploadClick(e) {
+            if (!e.target.closest('.preview-actions')) {
+                console.log('Upload area clicked, opening file dialog');
+                e.preventDefault();
+                e.stopPropagation();
+                document.getElementById('credential_photo').click();
+            }
+        }
+        
+        function handleFileChange(e) {
+            console.log('File input changed, files:', e.target.files.length);
+            if (e.target.files.length > 0) {
+                console.log('File selected:', e.target.files[0].name);
+                handleFileSelect(e.target.files[0]);
+            }
+        }
+        
+        function handleFileSelect(file) {
+            console.log('File selected:', file.name, file.type, file.size);
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showUploadNotice('Please select an image file (JPG, PNG, etc.)', 'error');
+                return;
+            }
+            
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                showUploadNotice('File size must be less than 5MB', 'error');
+                return;
+            }
+            
+            // Show success notice
+            showUploadNotice('File selected successfully!', 'success');
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                console.log('File loaded, showing preview...');
+                const previewImage = document.getElementById('previewImage');
+                const uploadPreview = document.getElementById('uploadPreview');
+                const uploadContent = document.getElementById('uploadContent');
+                const uploadArea = document.getElementById('credentialUploadArea');
+                
+                if (!previewImage || !uploadPreview || !uploadContent || !uploadArea) {
+                    console.error('Preview elements not found!');
+                    showUploadNotice('Error: Preview elements not found', 'error');
+                    return;
+                }
+                
+                previewImage.src = e.target.result;
+                uploadPreview.style.display = 'block';
+                uploadContent.style.display = 'none';
+                
+                // Add success styling to upload area
+                uploadArea.classList.add('has-preview');
+                
+                // Add a nice animation to the preview
+                uploadPreview.style.opacity = '0';
+                uploadPreview.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    uploadPreview.style.transition = 'all 0.3s ease';
+                    uploadPreview.style.opacity = '1';
+                    uploadPreview.style.transform = 'scale(1)';
+                }, 100);
+                
+                console.log('Preview should now be visible');
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function showUploadNotice(message, type) {
+            // Remove existing notices
+            const existingNotice = document.querySelector('.upload-notice');
+            if (existingNotice) {
+                existingNotice.remove();
+            }
+            
+            // Create notice element
+            const notice = document.createElement('div');
+            notice.className = 'upload-notice';
+            notice.innerHTML = `
+                <div class="notice-content notice-${type}">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add to upload container
+            const uploadContainer = document.querySelector('.credential-upload-container');
+            uploadContainer.appendChild(notice);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notice.parentNode) {
+                    notice.style.transition = 'all 0.3s ease';
+                    notice.style.opacity = '0';
+                    notice.style.transform = 'translateY(-10px)';
+                    setTimeout(() => {
+                        if (notice.parentNode) {
+                            notice.remove();
+                        }
+                    }, 300);
+                }
+            }, 3000);
+        }
+        
+        function changeCredential() {
+            document.getElementById('credential_photo').click();
+        }
+        
+        function removeCredential() {
+            const fileInput = document.getElementById('credential_photo');
+            const uploadPreview = document.getElementById('uploadPreview');
+            const uploadContent = document.getElementById('uploadContent');
+            const uploadArea = document.getElementById('credentialUploadArea');
+            
+            fileInput.value = '';
+            uploadPreview.style.display = 'none';
+            uploadContent.style.display = 'flex';
+            uploadArea.classList.remove('has-preview');
+            
+            // Show notice
+            showUploadNotice('Credential removed', 'success');
+        }
+    </script>
+</body>
+</html>

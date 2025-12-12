@@ -1,0 +1,62 @@
+GEC-PEE
+TEST 1
+1. Accelerated soil
+2. Greenhouse Effect
+3. Methane & Nitrous oxide
+4. Acid rain
+5. Wet deposition
+6. Normal rain
+7. Dry deposition
+8. Chlorofluorocarbons
+9  Transport industries
+10. Soil
+11. Waste minimization
+12. Conventional Reuse
+13. Reduce
+14. Reuse
+15. Reusable Products
+16. Recycling Aluminum
+17. Waste management
+18. Waste Treatment
+19. Biodegradable waste
+20. Transport industries
+
+Test 2
+1. False
+2. True
+3. True
+4. True
+5. False
+6. True
+7. True
+8. True
+9. False
+10. True
+11. True
+12. True
+13. False
+14. True
+15. True
+
+Test 3
+8 Remedies to Combat Erosion on Grassland/Hilly Terrain
+
+1. Riparian Fencing 
+2. Shelter belts
+3. Grassed watering 
+4. Spared tree planting
+5. Debris dams
+6. Retirement Fencing
+7. Close tree planting
+8. Topdressing
+The 3Rs of Ecological Waste Management
+
+1. Reduce 
+2. Reuse 
+3. Recycle 
+
+ Important Concepts of Waste Management
+1. Waste Hierarchy 
+2. Segregation at Source
+3. 3r's Reduce, Reuse, Recycle
+4. Proper disposal and Treatment
