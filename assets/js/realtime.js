@@ -30,41 +30,9 @@ class RealtimeManager {
     }
 
     connect() {
-        try {
-            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-            // Ratchet WebSocket server doesn't use /ws path by default
-            const wsUrl = `${protocol}//${window.location.hostname}:8080`;
-            
-            console.log('Connecting to WebSocket:', wsUrl);
-            this.ws = new WebSocket(wsUrl);
-            
-            this.ws.onopen = () => {
-                console.log('WebSocket connected');
-                this.isConnected = true;
-                this.reconnectAttempts = 0;
-                this.startHeartbeat();
-                this.authenticate();
-            };
-            
-            this.ws.onmessage = (event) => {
-                this.handleMessage(event.data);
-            };
-            
-            this.ws.onclose = () => {
-                console.log('WebSocket disconnected');
-                this.isConnected = false;
-                this.stopHeartbeat();
-                this.handleReconnect();
-            };
-            
-            this.ws.onerror = (error) => {
-                console.error('WebSocket error:', error);
-            };
-            
-        } catch (error) {
-            console.error('Failed to connect to WebSocket:', error);
-            this.handleReconnect();
-        }
+        console.log('WebSocket connections disabled - Using polling chat system instead');
+        this.isConnected = false;
+        return;
     }
 
     authenticate() {
@@ -272,17 +240,7 @@ class RealtimeManager {
     }
 
     handleReconnect() {
-        if (this.reconnectAttempts < this.maxReconnectAttempts) {
-            this.reconnectAttempts++;
-            console.log(`Attempting to reconnect... (${this.reconnectAttempts}/${this.maxReconnectAttempts})`);
-            
-            setTimeout(() => {
-                this.connect();
-            }, this.reconnectInterval);
-        } else {
-            console.error('Max reconnection attempts reached');
-            this.showConnectionError();
-        }
+        return;
     }
 
     // UI Update Methods

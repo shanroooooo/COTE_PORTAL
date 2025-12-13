@@ -1166,7 +1166,7 @@ try {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../assets/js/main.js"></script>
-    <script src="../assets/js/realtime.js"></script>
+    <script src="../assets/js/chat-polling.js"></script>
     <script>
     // Handle session status toggle
     document.addEventListener('DOMContentLoaded', function() {

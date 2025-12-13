@@ -1084,7 +1084,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/main.js"></script>
-    <script src="../assets/js/realtime.js"></script>
+    <script src="../assets/js/chat-polling.js"></script>
     <script>
         // Password confirmation validation
         document.getElementById('confirm_password').addEventListener('input', function() {

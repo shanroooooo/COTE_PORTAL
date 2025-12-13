@@ -1187,7 +1187,7 @@ if ($unread_count > 0 && empty($notifications)) {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../assets/js/main.js"></script>
-    <script src="../assets/js/realtime.js"></script>
+    <script src="../assets/js/chat-polling.js"></script>
     <script>
         // Platform Overview Chart
         const ctx = document.getElementById('platformChart').getContext('2d');

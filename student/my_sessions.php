@@ -173,6 +173,56 @@ try {
             color: rgba(255, 255, 255, 0.6) !important;
         }
 
+        .content-card-modern table .text-muted {
+            color: #666 !important;
+        }
+
+        .content-card-modern table {
+            color: black !important;
+            background: white !important;
+        }
+
+        .content-card-modern table * {
+            color: black !important;
+        }
+
+        .content-card-modern table thead {
+            background: #f8f9fa !important;
+        }
+
+        .content-card-modern table thead th {
+            color: black !important;
+            font-weight: 600;
+            border-color: #dee2e6 !important;
+            background: #f8f9fa !important;
+        }
+
+        .content-card-modern table tbody tr {
+            background: white !important;
+        }
+
+        .content-card-modern table tbody td {
+            color: black !important;
+            border-color: #dee2e6 !important;
+            background: white !important;
+        }
+
+        .content-card-modern table tbody tr:hover {
+            background: #f3f4f6 !important;
+        }
+
+        .content-card-modern table h6,
+        .content-card-modern table strong,
+        .content-card-modern table div,
+        .content-card-modern table small,
+        .content-card-modern table span:not(.badge) {
+            color: black !important;
+        }
+
+        .content-card-modern table i {
+            color: #666 !important;
+        }
+
         .btn-modern-dashboard {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -327,18 +377,17 @@ try {
 
         /* Dropdown Styling */
         .dropdown-menu {
-            background: rgba(31, 41, 55, 0.95);
+            background: white !important;
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid #dee2e6;
             border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
             margin-top: 0.5rem;
-            color: #fff;
         }
 
         .dropdown-header {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-            color: #374151;
+            background: #f8f9fa;
+            color: #1f2937 !important;
             font-weight: 600;
             border-radius: 15px 15px 0 0;
             margin: -1px -1px 0 -1px;
@@ -349,17 +398,18 @@ try {
             border-radius: 8px;
             margin: 2px 8px;
             padding: 0.75rem 1rem;
-            color: #374151;
+            color: #1f2937 !important;
+            background: white !important;
         }
 
         .dropdown-item:hover {
-            background: rgba(102, 126, 234, 0.1);
+            background: #f3f4f6 !important;
             transform: translateX(5px);
-            color: #1f2937;
+            color: #000 !important;
         }
 
         .dropdown-item.text-danger:hover {
-            background: rgba(239, 68, 68, 0.1);
+            background: rgba(239, 68, 68, 0.1) !important;
             color: #dc2626 !important;
         }
 
@@ -945,7 +995,7 @@ try {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
     <script src="../assets/js/main.js"></script>
-    <script src="../assets/js/realtime.js"></script>
+    <script src="../assets/js/chat-polling.js"></script>
     <script>
         // Show alert function
         function showAlert(message, type) {
@@ -1021,7 +1071,8 @@ try {
             document.getElementById('payment-session-id').value = sessionId;
             document.getElementById('paymentGCash').checked = true;
             
-            const apiUrl = `/htdocsapi/get_payment_details.php?tutor_id=${tutorId}`;
+          const apiUrl = `../api/get_payment_details.php?tutor_id=${tutorId}`;
+
             console.log('Fetching payment details from:', apiUrl);
             
             fetch(apiUrl)

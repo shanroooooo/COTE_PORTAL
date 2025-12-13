@@ -891,7 +891,7 @@ if ($unread_count > 0 && empty($notifications)) {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/main.js"></script>
-    <script src="../assets/js/realtime.js"></script>
+    <script src="../assets/js/chat-polling.js"></script>
     <script>
         // Show help modal
         function showHelp() {
